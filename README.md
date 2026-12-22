@@ -23,29 +23,31 @@ flowchart LR
 
 ---
 
-## 二、一句话部署（给豆包工作版 / WorkBuddy / Claude Code / Antigravity）
+## 二、安装方式
 
-直接复制下面整句话发给你的 AI Agent：
-
-> 请帮我完整部署这个开源 PPT 制作 Skill：仓库地址是 `https://github.com/gaog5844-ctrl/ppt-maker-skill`（Release ZIP：`https://github.com/gaog5844-ctrl/ppt-maker-skill/releases/latest/download/ppt-maker.zip`）。请先阅读仓库里的 `INSTALL_FOR_AI.md`，把**整个仓库（含 `SKILL.md`、`scripts/`、`references/`、`examples/`、`requirements.txt`）**完整克隆或解压到你支持的技能目录（如 `~/.workbuddy/skills/ppt-maker`、`~/.agents/skills/ppt-maker`、`~/.claude/skills/ppt-maker` 或 `~/.gemini/config/skills/ppt-maker`，严禁只复制单个 `SKILL.md`），然后运行 `python "<SKILL_DIR>/scripts/setup_env.py"` 完成依赖检查与端到端自检，直到看到 `SETUP_OK: ALL CHECKS PASSED` 再告诉我部署完成。
+- **Git 完整克隆**（推荐，详情见 [INSTALL_FOR_AI.md](./INSTALL_FOR_AI.md)）：
+  ```bash
+  git clone --depth 1 https://github.com/gaog5844-ctrl/ppt-maker-skill.git "<SKILL_DIR>"
+  python "<SKILL_DIR>/scripts/setup_env.py"
+  ```
+- **`npx skills` CLI**：
+  ```bash
+  npx skills add gaog5844-ctrl/ppt-maker-skill
+  ```
+- **免终端 GUI 手动导入**（适用于受限桌面客户端）：
+  1. 直接下载 Release 压缩包：[ppt-maker.zip](https://github.com/gaog5844-ctrl/ppt-maker-skill/releases/latest/download/ppt-maker.zip)（根目录直接包含 `SKILL.md`，无需二次解压重打包）。
+  2. 在 **豆包工作版**（「插件·技能·伙伴 → 技能 → 添加/上传技能」）或 **WorkBuddy**（「专家·技能·连接器 → 添加/上传技能」）中直接上传 `ppt-maker.zip`。
+  3. 首次触发时运行一次 `python "<SKILL_DIR>/scripts/setup_env.py"` 完成依赖与浏览器自检。
 
 ---
 
-## 三、免终端 GUI 手动导入（适用于受限桌面客户端）
-
-1. 直接下载 Release 压缩包：[ppt-maker.zip](https://github.com/gaog5844-ctrl/ppt-maker-skill/releases/latest/download/ppt-maker.zip)（根目录直接包含 `SKILL.md`，无需二次解压重打包）。
-2. 在 **豆包工作版**（「插件·技能·伙伴 → 技能 → 添加/上传技能」）或 **WorkBuddy**（「专家·技能·连接器 → 添加/上传技能」）中直接上传 `ppt-maker.zip`。
-3. 首次触发时让 AI Agent 运行一次 `python "<SKILL_DIR>/scripts/setup_env.py"` 完成依赖与浏览器自检。
-
----
-
-## 四、目录结构
+## 三、目录结构
 
 ```text
 ppt-maker-skill/
 ├── SKILL.md                           # 通用多 Agent 核心指令（3 道硬门禁 + 7 步 SOP）
 ├── INSTALL_FOR_AI.md                  # 面向 AI Agent 的自动部署与自检手册
-├── README.md                          # 使用说明与一句话部署提示词
+├── README.md                          # 使用说明与安装方式
 ├── requirements.txt                   # Python 依赖声明
 ├── LICENSE                            # MIT License
 ├── scripts/
@@ -68,6 +70,6 @@ ppt-maker-skill/
 
 ---
 
-## 五、开源协议
+## 四、开源协议
 
 [MIT License](./LICENSE)
